@@ -260,43 +260,141 @@ export default {
             if (url.pathname === "/" || url.pathname === "") {
     return new Response(`
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>RIFKY CELL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
 <style>
-body{
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:#000;
     overflow:hidden;
+    background:#000;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* Efek background neon */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+        radial-gradient(circle at 30% 30%, #00ffff22 0%, transparent 25%),
+        radial-gradient(circle at 70% 70%, #ff00ff22 0%, transparent 25%),
+        radial-gradient(circle at 50% 50%, #39ff1422 0%, transparent 25%);
+    animation: rotateBg 15s linear infinite;
 }
 
 .title{
-    font-size:100px;
+    position:relative;
+    z-index:2;
+
+    font-size:120px;
     font-weight:900;
-    font-family:Arial,sans-serif;
-    color:#ff0000;
+    letter-spacing:12px;
     text-transform:uppercase;
-    text-shadow:
-        0 0 10px #ff0000,
-        0 0 20px #ff0000,
-        0 0 40px #ff0000,
-        0 0 80px #ff0000;
-    letter-spacing:8px;
+
+    animation:
+        rgbNeon 4s linear infinite,
+        pulse 2s ease-in-out infinite;
+}
+
+@keyframes rgbNeon{
+    0%{
+        color:#00ffff;
+        text-shadow:
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #00ffff,
+            0 0 80px #00ffff;
+    }
+
+    25%{
+        color:#ff00ff;
+        text-shadow:
+            0 0 10px #ff00ff,
+            0 0 20px #ff00ff,
+            0 0 40px #ff00ff,
+            0 0 80px #ff00ff;
+    }
+
+    50%{
+        color:#39ff14;
+        text-shadow:
+            0 0 10px #39ff14,
+            0 0 20px #39ff14,
+            0 0 40px #39ff14,
+            0 0 80px #39ff14;
+    }
+
+    75%{
+        color:#ffff00;
+        text-shadow:
+            0 0 10px #ffff00,
+            0 0 20px #ffff00,
+            0 0 40px #ffff00,
+            0 0 80px #ffff00;
+    }
+
+    100%{
+        color:#00ffff;
+        text-shadow:
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #00ffff,
+            0 0 80px #00ffff;
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+@keyframes rotateBg{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@media(max-width:768px){
+    .title{
+        font-size:60px;
+        letter-spacing:6px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="title">RIFKY CELL</div>
+    <div class="title">RIFKY CELL</div>
 </body>
 </html>
-`,{
-        headers:{
-            "Content-Type":"text/html;charset=utf-8"
+`, {
+        headers: {
+            "Content-Type": "text/html; charset=UTF-8"
         }
     });
 }
